@@ -16,7 +16,7 @@ export default function RetroProjects() {
       <p>{t('projects.subtitle')}</p>
 
       <div className="overflow-x-auto mt-3">
-        <table className="retro-table">
+        <table className="retro-table retro-table-projects">
           <tbody>
             {projects.map((project) => {
               const thumb = project.gallery?.[0];
