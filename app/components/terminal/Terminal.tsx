@@ -119,6 +119,8 @@ export default function Terminal() {
   useEffect(() => {
     if (booting) return;
     focusInput();
+    // The boot output is the page's opening content: start reading it from the top.
+    if (entries.length === 1 && entries[0].id === 0) return;
     // After a command runs, follow the output to the bottom so the fresh prompt
     // is always in view. rAF lets the new output lay out before we measure.
     requestAnimationFrame(() => {
@@ -261,7 +263,7 @@ export default function Terminal() {
             autoComplete="off"
             autoCapitalize="off"
             aria-label="terminal input"
-            className="flex-1 bg-transparent outline-none text-foreground caret-primary"
+            className="min-w-0 flex-1 bg-transparent outline-none text-foreground caret-primary"
           />
         </div>
 

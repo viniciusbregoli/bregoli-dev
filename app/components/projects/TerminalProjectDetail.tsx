@@ -17,7 +17,7 @@ export default function TerminalProjectDetail({ project }: { project: Project })
     <div className="leading-relaxed space-y-8">
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors"
+        className="inline-flex items-center gap-2 py-2 -my-2 text-sm text-muted hover:text-primary transition-colors"
       >
         <FiChevronLeft /> cd ../
       </Link>
@@ -99,10 +99,11 @@ export default function TerminalProjectDetail({ project }: { project: Project })
                 {project.gallery.map((image, i) => (
                   <div key={i} className="term-box overflow-hidden">
                     <Image
-                      src={image}
+                      src={image.src}
                       alt={`${project.title[language] || project.title.en} ${i + 1}`}
-                      width={800}
-                      height={600}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(max-width: 639px) 100vw, 700px"
                       className="w-full h-auto"
                     />
                   </div>

@@ -21,7 +21,7 @@ export default function ProjectCard({ project, language }: ProjectCardProps) {
       <div className="relative h-52 overflow-hidden border-b border-line">
         {project.gallery && project.gallery.length > 0 && (
           <Image
-            src={project.gallery[0]}
+            src={project.gallery[0].src}
             alt={project.title[language] || project.title.en || ''}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"

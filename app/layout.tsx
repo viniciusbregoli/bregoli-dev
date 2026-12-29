@@ -3,6 +3,7 @@ import { Instrument_Serif, IBM_Plex_Sans, IBM_Plex_Mono, Press_Start_2P } from '
 import './globals.css';
 import { LanguageProvider } from './(core)/i18n/context';
 import { ViewModeProvider } from './(core)/view/context';
+import { PENDING_VIEW_SCRIPT } from './(core)/view/pendingView';
 import { AssistantChatProvider } from './components/chat/useAssistantChat';
 import AppChrome from './components/chrome/AppChrome';
 
@@ -48,10 +49,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The script below flags <html> before hydration.
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${instrumentSerif.variable} ${plexSans.variable} ${plexMono.variable} ${pressStart.variable} antialiased bg-background text-foreground`}
       >
+        <script dangerouslySetInnerHTML={{ __html: PENDING_VIEW_SCRIPT }} />
         <LanguageProvider>
           <ViewModeProvider>
             <AssistantChatProvider>

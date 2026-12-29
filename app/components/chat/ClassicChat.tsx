@@ -18,7 +18,8 @@ export default function ClassicChat() {
   }, [messages, busy]);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    // On touch, focusing would throw the on-screen keyboard over the page.
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
   }, []);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -29,8 +30,8 @@ export default function ClassicChat() {
   };
 
   return (
-    <div className="mx-auto max-w-[1500px] px-4 sm:px-6 md:px-16 lg:px-24 pb-10">
-      <div className="panel vinigpt-panel flex h-[calc(100dvh-9rem)] min-h-[26rem] flex-col overflow-hidden">
+    <div className="studio-container pt-4 pb-10">
+      <div className="panel vinigpt-panel flex h-[calc(100dvh-14rem)] lg:h-[calc(100dvh-10rem)] min-h-[26rem] flex-col overflow-hidden">
         {/* Header */}
         <div className="term-titlebar flex items-center gap-2 px-5 py-3">
           <span className="h-2 w-2 rounded-full bg-secondary" />

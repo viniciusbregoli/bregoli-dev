@@ -54,7 +54,7 @@ export default function RetroHome() {
       <RetroWindow title="experience.xls" id="experience">
         <h2>{t('experience.title')}</h2>
         <div className="overflow-x-auto">
-          <table className="retro-table">
+          <table className="retro-table retro-table-experience">
             <tbody>
               {experiences.map((exp) => (
                 <ExperienceRows key={exp.company} exp={exp} language={language} />

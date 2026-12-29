@@ -150,6 +150,28 @@ body {
   }
 }
 
+/* A saved terminal/retro view is on its way (see PENDING_VIEW_SCRIPT): hold the
+   server-rendered classic view back rather than flash the wrong site. */
+html[data-pending-view] .view-fade {
+  visibility: hidden;
+}
+html[data-pending-view] .studio-app::before {
+  content: '$ loading';
+  position: fixed;
+  top: 2rem;
+  left: 1.75rem;
+  color: var(--muted);
+  font: 0.95rem var(--font-mono);
+}
+html[data-pending-view='retro'] body {
+  background: #000022;
+}
+html[data-pending-view='retro'] .studio-app::before {
+  content: 'Loading...';
+  color: #ffff66;
+  font: bold 16px 'Comic Sans MS', 'Comic Neue', cursive;
+}
+
 /* Each command's output fades + lifts in as it prints. */
 .term-entry {
   animation: entry-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -402,6 +424,9 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+.studio-hero-rule span:last-child {
+  flex-shrink: 0;
+}
 .studio-section {
   padding-block: 5rem 1.5rem;
 }
@@ -555,11 +580,23 @@ body {
 .studio-skills-more {
   margin-top: 2.5rem;
   border-block: 1px solid var(--line);
-  padding-block: 1.4rem;
+}
+.studio-skills-more[open] {
+  padding-bottom: 1.4rem;
+}
+.studio-skills-more .studio-skill-grid {
+  margin-top: 1.1rem;
+}
+.studio-skills-more summary svg {
+  transition: transform 0.32s;
+}
+.studio-skills-more[open] summary svg {
+  transform: rotate(180deg);
 }
 .studio-skills-more summary {
   display: flex;
   justify-content: space-between;
+  padding-block: 1.4rem;
   font: 0.9rem var(--font-mono);
   color: var(--muted);
   list-style: none;
@@ -584,7 +621,17 @@ body {
     gap: 2rem;
   }
 }
-@media (max-width: 900px) {
+/* One row only just fits here in German and Spanish. */
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .studio-header {
+    gap: 1.2rem;
+  }
+  .studio-nav {
+    gap: 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 1023px) {
   .studio-header {
     flex-wrap: wrap;
     gap: 1.4rem;
@@ -601,6 +648,8 @@ body {
     margin-left: 0;
     justify-content: space-between;
   }
+}
+@media (max-width: 900px) {
   .studio-hero {
     gap: 2rem;
   }
@@ -674,6 +723,32 @@ body {
   }
   .studio-terminal-shell .term-titlebar {
     gap: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  /* The controls no longer fit beside the wordmark: give them a full row. */
+  .studio-header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .studio-nav {
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 380px) {
+  .studio-nav {
+    font-size: 0.8rem;
+  }
+  .studio-mode button {
+    padding-inline: 0.4rem;
+    font-size: 0.75rem;
+  }
+  .studio-mode button svg {
+    display: none;
+  }
+  .studio-terminal-shell .term-titlebar {
+    padding-inline: 0.75rem;
   }
 }
 
@@ -809,6 +884,7 @@ body {
 .blog-entry { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 1.5rem; gap: 2rem; padding: 2rem 1.5rem; border-top: 1px solid var(--line); }
 .blog-entry:last-child { border-bottom: 1px solid var(--line); }
 .blog-entry time, .blog-date { font: 0.8rem/1.8 var(--font-mono); color: var(--muted); }
+.blog-date { display: block; margin-top: 1rem; }
 .blog-tags { font: 0.75rem/1.8 var(--font-mono); color: var(--secondary); }
 .blog-entry h2 { font: 400 2.1rem/1.2 var(--font-display); margin-block: 0.6rem; }
 .blog-entry p { color: var(--muted); line-height: 1.7; }

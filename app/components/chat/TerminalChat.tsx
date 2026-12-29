@@ -20,7 +20,8 @@ export default function TerminalChat() {
   }, [messages, busy]);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    // On touch, focusing would throw the on-screen keyboard over the page.
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
   }, [started]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -31,7 +32,7 @@ export default function TerminalChat() {
   };
 
   return (
-    <div className="flex flex-1 min-h-[62vh] flex-col text-sm">
+    <div className="flex flex-1 min-h-[56vh] sm:min-h-[62vh] flex-col text-sm">
       {/* Hero wordmark (empty) OR the REPL-style conversation */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto">
         {started ? (
@@ -85,7 +86,7 @@ export default function TerminalChat() {
                   key={key}
                   type="button"
                   onClick={() => send(t(key))}
-                  className="transition-opacity hover:opacity-70"
+                  className="py-1.5 transition-opacity hover:opacity-70"
                   style={{ color: STARTER_COLORS[idx % STARTER_COLORS.length] }}
                 >
                   {t(key)}

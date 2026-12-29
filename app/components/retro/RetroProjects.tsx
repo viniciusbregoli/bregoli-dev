@@ -16,7 +16,7 @@ export default function RetroProjects() {
       <p>{t('projects.subtitle')}</p>
 
       <div className="overflow-x-auto mt-3">
-        <table className="retro-table">
+        <table className="retro-table retro-table-projects">
           <tbody>
             {projects.map((project) => {
               const thumb = project.gallery?.[0];
@@ -26,7 +26,7 @@ export default function RetroProjects() {
                     {thumb && (
                       <Link href={`/projects/${project.id}`} tabIndex={-1} aria-hidden="true">
                         <Image
-                          src={thumb}
+                          src={thumb.src}
                           alt=""
                           width={120}
                           height={80}

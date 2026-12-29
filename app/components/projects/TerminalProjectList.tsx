@@ -16,9 +16,9 @@ export default function TerminalProjectList() {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              className="group block term-box p-4 hover:border-primary/50 transition-colors"
+              className="group relative block term-box p-4 hover:border-primary/50 transition-colors"
             >
-              <p className="flex flex-wrap items-baseline gap-2">
+              <p className="flex flex-wrap items-baseline gap-2 pr-6">
                 <span className="text-muted text-xs">drwxr-xr-x</span>
                 <span className="text-secondary group-hover:text-primary transition-colors">
                   ./{project.id}/
@@ -26,7 +26,7 @@ export default function TerminalProjectList() {
                 <span className="text-foreground font-semibold">
                   {project.title[language] || project.title.en}
                 </span>
-                <span className="ml-auto text-muted group-hover:text-primary transition-colors">→</span>
+                <span className="absolute right-4 text-muted group-hover:text-primary transition-colors">→</span>
               </p>
               <p className="text-muted text-sm mt-2">
                 {project.description[language] || project.description.en}

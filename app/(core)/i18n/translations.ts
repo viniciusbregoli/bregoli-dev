@@ -370,6 +370,27 @@ export const translations = {
     es: 'Tecnologías',
     zh: '技术栈',
   },
+  'notFound.title': {
+    en: 'Page not found',
+    pt: 'Página não encontrada',
+    de: 'Seite nicht gefunden',
+    es: 'Página no encontrada',
+    zh: '未找到页面',
+  },
+  'notFound.description': {
+    en: 'There is nothing at this address.',
+    pt: 'Não há nada neste endereço.',
+    de: 'Unter dieser Adresse gibt es nichts.',
+    es: 'No hay nada en esta dirección.',
+    zh: '此地址没有任何内容。',
+  },
+  'notFound.back': {
+    en: 'Back to home',
+    pt: 'Voltar ao início',
+    de: 'Zurück zur Startseite',
+    es: 'Volver al inicio',
+    zh: '返回首页',
+  },
   'projects.notFound': {
     en: 'Project Not Found',
     pt: 'Projeto Não Encontrado',

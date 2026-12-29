@@ -162,8 +162,15 @@
     gap: 8px;
   }
 
-  .retro-sidebar > * + * {
+  /* Outranks the .retro-stack spacing below, which pushed every window after
+     the first out of line. */
+  .retro-sidebar.retro-stack > * + * {
     margin-top: 0;
+  }
+
+  /* An odd window out takes the whole row instead of leaving a hole. */
+  .retro-sidebar > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -402,6 +409,67 @@
 .retro-table tr.retro-table-detail td {
   background: #ffffee;
   font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  /* Three columns don't fit a phone: stack each job's cells. */
+  .retro-table-experience,
+  .retro-table-experience :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .retro-table-experience tr + tr {
+    margin-top: 2px;
+  }
+
+  .retro-table-experience tr.retro-table-detail + tr {
+    margin-top: 12px;
+  }
+
+  /* Float the thumbnail so the text wraps under it instead of being squeezed
+     into half the screen. */
+  .retro-table-projects,
+  .retro-table-projects tbody {
+    display: block;
+  }
+
+  .retro-table-projects tr {
+    display: flow-root;
+    border: 1px inset #c0c0c0;
+    padding: 8px;
+  }
+
+  .retro-table-projects tr + tr {
+    margin-top: 4px;
+  }
+
+  .retro-table-projects td:first-child {
+    display: contents;
+  }
+
+  .retro-table-projects td:first-child .retro-frame {
+    float: left;
+    margin: 2px 10px 4px 0;
+  }
+
+  .retro-table-projects td:last-child {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+
+  /* iOS zooms the page when a focused field is under 16px. */
+  .retro-input,
+  .retro-select {
+    font-size: 16px;
+  }
+}
+
+/* Fingers need more than a 21px line. */
+@media (pointer: coarse) {
+  .retro-sidebar :is(.retro-list > li, label) {
+    padding-block: 4px;
+  }
 }
 
 /* Photo / screenshot in a raised frame. */

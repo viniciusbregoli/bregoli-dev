@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import { Language, LocalizedText } from '../../(core)/i18n/translations';
+import type { GalleryImage } from '../../(features)/projects/projectData';
 
 interface ProjectGalleryProps {
-  gallery: string[];
+  gallery: GalleryImage[];
   projectTitle: LocalizedText;
   language: Language;
 }
@@ -35,10 +36,11 @@ export default function ProjectGallery({ gallery, projectTitle, language }: Proj
             className="group relative rounded-lg overflow-hidden border border-line bg-foreground/5"
           >
             <Image
-              src={image}
+              src={image.src}
               alt={`${title} image ${index + 1}`}
-              width={800}
-              height={600}
+              width={image.width}
+              height={image.height}
+              sizes="(max-width: 1023px) 100vw, 700px"
               className="w-full h-auto transition-transform duration-500 group-hover:scale-105"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;

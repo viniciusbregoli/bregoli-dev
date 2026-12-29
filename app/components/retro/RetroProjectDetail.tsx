@@ -81,13 +81,14 @@ export default function RetroProjectDetail({ project }: { project: Project }) {
       {project.gallery && project.gallery.length > 0 && (
         <RetroWindow title="Image Viewer">
           <div className="flex flex-col items-center gap-4">
-            {project.gallery.map((src, i) => (
+            {project.gallery.map(({ src, width, height }, i) => (
               <Image
                 key={src}
                 src={src}
                 alt={`${title} ${i + 1}`}
-                width={800}
-                height={500}
+                width={width}
+                height={height}
+                sizes="(max-width: 800px) 100vw, 740px"
                 className="retro-frame h-auto max-w-full"
               />
             ))}
