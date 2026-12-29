@@ -15,12 +15,12 @@ export default function ProjectHeader({ project, language }: ProjectHeaderProps)
     <div className="relative bg-grid pt-12 pb-16 overflow-hidden">
       <div className="absolute top-0 right-[15%] w-96 h-96 glow-accent blur-3xl opacity-30 -z-10" />
 
-      <div className="relative max-w-5xl mx-auto px-6 w-full">
+      <div className="relative max-w-5xl mx-auto px-[clamp(1.5rem,6vw,6.5rem)] xl:px-6 w-full">
         {/* CSS entrance: a JS one would keep the server-rendered title hidden until hydration. */}
         <div className="term-entry mb-10">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-mono text-sm text-muted hover:text-primary transition-colors"
+            className="group inline-flex items-center gap-2 py-2 -my-2 font-mono text-sm text-muted hover:text-primary transition-colors"
           >
             <FiChevronLeft className="group-hover:-translate-x-1 transition-transform" />
             {translations['projects.backToProjects'][language] || translations['projects.backToProjects'].en}

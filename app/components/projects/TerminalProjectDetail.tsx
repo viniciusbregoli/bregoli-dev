@@ -17,7 +17,7 @@ export default function TerminalProjectDetail({ project }: { project: Project })
     <div className="leading-relaxed space-y-8">
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary transition-colors"
+        className="inline-flex items-center gap-2 py-2 -my-2 text-sm text-muted hover:text-primary transition-colors"
       >
         <FiChevronLeft /> cd ../
       </Link>

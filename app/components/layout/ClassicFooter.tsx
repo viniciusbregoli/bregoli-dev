@@ -9,17 +9,17 @@ export default function ClassicFooter() {
 
   return (
     <footer className="border-t border-line mt-24">
-      <div className="max-w-[1500px] mx-auto px-6 md:px-16 lg:px-24 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="font-mono text-xs text-muted">
+      <div className="studio-container py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="font-mono text-xs text-muted text-center sm:text-left">
           © {currentYear} Vinícius Bregoli / {t('footer.rights')}
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center -m-2.5">
           <a
             href="https://github.com/viniciusbregoli"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="text-muted hover:text-primary transition-colors"
+            className="p-2.5 text-muted hover:text-primary transition-colors"
           >
             <FaGithub className="h-5 w-5" />
           </a>
@@ -28,7 +28,7 @@ export default function ClassicFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="text-muted hover:text-primary transition-colors"
+            className="p-2.5 text-muted hover:text-primary transition-colors"
           >
             <FaLinkedin className="h-5 w-5" />
           </a>
