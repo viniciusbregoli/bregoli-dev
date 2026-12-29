@@ -26,7 +26,7 @@ export default function RetroProjects() {
                     {thumb && (
                       <Link href={`/projects/${project.id}`} tabIndex={-1} aria-hidden="true">
                         <Image
-                          src={thumb}
+                          src={thumb.src}
                           alt=""
                           width={120}
                           height={80}

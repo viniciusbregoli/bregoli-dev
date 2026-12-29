@@ -1,5 +1,12 @@
 import { LocalizedText } from '../../(core)/i18n/translations';
 
+/** Real pixel size, so the browser reserves the right box before the image loads. */
+export interface GalleryImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   id: string;
   title: LocalizedText;
@@ -8,7 +15,7 @@ export interface Project {
   technologies: LocalizedText[];
   color: string;
   icon: 'code' | 'research';
-  gallery?: string[];
+  gallery?: GalleryImage[];
   links?: {
     github?: string;
     demo?: string;
@@ -72,7 +79,10 @@ export const projects: Project[] = [
     ],
     color: 'blue',
     icon: 'code',
-    gallery: ['/images/bregoli-dev-portfolio.png', '/images/bregoli-dev-terminal.png'],
+    gallery: [
+      { src: '/images/bregoli-dev-portfolio.png', width: 1600, height: 1000 },
+      { src: '/images/bregoli-dev-terminal.png', width: 1600, height: 1000 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/bregoli-dev',
       website: 'https://bregoli-dev.vercel.app',
@@ -138,7 +148,9 @@ export const projects: Project[] = [
     ],
     color: 'orange',
     icon: 'code',
-    gallery: ['/images/vulcan_salute.png'],
+    gallery: [
+      { src: '/images/vulcan_salute.png', width: 966, height: 536 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/computer-vision-project',
     },
@@ -207,7 +219,9 @@ export const projects: Project[] = [
     ],
     color: 'green',
     icon: 'research',
-    gallery: ['/images/siemens-exp.jpg'],
+    gallery: [
+      { src: '/images/siemens-exp.jpg', width: 1024, height: 683 },
+    ],
     startDate: '2021',
     endDate: '2022',
     projectType: {
@@ -252,7 +266,10 @@ export const projects: Project[] = [
     ],
     color: 'teal',
     icon: 'code',
-    gallery: ['/images/remote-inference.png', '/images/api.png'],
+    gallery: [
+      { src: '/images/remote-inference.png', width: 1905, height: 1017 },
+      { src: '/images/api.png', width: 1147, height: 632 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/remote-inference-api',
     },
@@ -295,7 +312,9 @@ export const projects: Project[] = [
     ],
     color: 'red',
     icon: 'code',
-    gallery: ['/images/a_star.gif'],
+    gallery: [
+      { src: '/images/a_star.gif', width: 581, height: 717 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/sudoku-heuristica',
     },
@@ -338,7 +357,9 @@ export const projects: Project[] = [
     ],
     color: 'pink',
     icon: 'code',
-    gallery: ['/images/brigadeiro.png'],
+    gallery: [
+      { src: '/images/brigadeiro.png', width: 1113, height: 574 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/bot-equipe-brigadeiro',
     },
@@ -380,7 +401,9 @@ export const projects: Project[] = [
     ],
     color: 'yellow',
     icon: 'code',
-    gallery: ['/images/vocabulario.png'],
+    gallery: [
+      { src: '/images/vocabulario.png', width: 1810, height: 730 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/reverso-anki',
     },
@@ -423,7 +446,9 @@ export const projects: Project[] = [
     ],
     color: 'cyan',
     icon: 'code',
-    gallery: ['/images/state_machine.png'],
+    gallery: [
+      { src: '/images/state_machine.png', width: 1378, height: 665 },
+    ],
     links: {
       github: 'https://github.com/viniciusbregoli/compiler',
     },
