@@ -606,7 +606,17 @@ html[data-pending-view='retro'] .studio-app::before {
     gap: 2rem;
   }
 }
-@media (max-width: 900px) {
+/* One row only just fits here in German and Spanish. */
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .studio-header {
+    gap: 1.2rem;
+  }
+  .studio-nav {
+    gap: 1.1rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 1023px) {
   .studio-header {
     flex-wrap: wrap;
     gap: 1.4rem;
@@ -623,6 +633,8 @@ html[data-pending-view='retro'] .studio-app::before {
     margin-left: 0;
     justify-content: space-between;
   }
+}
+@media (max-width: 900px) {
   .studio-hero {
     gap: 2rem;
   }
@@ -696,6 +708,32 @@ html[data-pending-view='retro'] .studio-app::before {
   }
   .studio-terminal-shell .term-titlebar {
     gap: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  /* The controls no longer fit beside the wordmark: give them a full row. */
+  .studio-header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .studio-nav {
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 380px) {
+  .studio-nav {
+    font-size: 0.8rem;
+  }
+  .studio-mode button {
+    padding-inline: 0.4rem;
+    font-size: 0.75rem;
+  }
+  .studio-mode button svg {
+    display: none;
+  }
+  .studio-terminal-shell .term-titlebar {
+    padding-inline: 0.75rem;
   }
 }
 

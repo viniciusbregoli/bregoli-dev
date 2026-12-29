@@ -22,10 +22,10 @@ export default function Header() {
   ];
 
   return (
-    <header className="term-titlebar flex-col items-start sm:flex-row sm:items-center gap-3 sm:gap-4">
-      <div className="flex min-w-0 max-w-full items-center gap-3 overflow-x-auto no-scrollbar">
-        <TrafficLights />
-        <nav className="flex items-center gap-1">
+    <header className="term-titlebar flex-col items-start! xl:flex-row xl:items-center! gap-3 xl:gap-4">
+      <div className="flex items-start sm:items-center gap-3">
+        <TrafficLights className="h-9 sm:h-auto max-[359px]:hidden" />
+        <nav className="flex flex-wrap items-center gap-1">
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -43,12 +43,13 @@ export default function Header() {
         </nav>
       </div>
 
-      <div className="flex items-center gap-3 sm:ml-auto">
+      <div className="flex w-full items-center justify-between gap-1 sm:justify-start sm:gap-3 xl:ml-auto xl:w-auto">
         <ViewModeToggle />
-        <div className="flex items-center border-l border-line pl-3">
+        <div className="flex items-center sm:border-l sm:border-line sm:pl-3">
           <LanguageSelector />
         </div>
-        <div className="flex items-center gap-3 border-l border-line pl-3">
+        {/* The footer repeats these links, so phones can spare the room. */}
+        <div className="hidden sm:flex items-center gap-3 border-l border-line pl-3">
           <a
             href="https://github.com/viniciusbregoli"
             target="_blank"
