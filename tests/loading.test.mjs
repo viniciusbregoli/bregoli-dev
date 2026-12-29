@@ -45,3 +45,29 @@ test('a project page has its content on the very first render', () => {
   assert.equal(render('bregoli-dev').props.project.id, 'bregoli-dev');
   assert.match(render('nope').type, /ProjectNotFound$/);
 });
+
+test('only a saved non-default view is flagged before paint, and never for good', () => {
+  const { PENDING_VIEW_SCRIPT } = load('app/(core)/view/pendingView.ts');
+  const run = (stored) => {
+    const attributes = new Map();
+    let expire = () => {};
+    runInNewContext(PENDING_VIEW_SCRIPT, {
+      localStorage: { getItem: () => stored },
+      document: {
+        documentElement: {
+          setAttribute: (key, value) => attributes.set(key, value),
+          removeAttribute: (key) => attributes.delete(key),
+        },
+      },
+      setTimeout: (callback) => (expire = callback),
+    });
+    return { attributes, expire: () => expire() };
+  };
+  assert.equal(run(null).attributes.size, 0);
+  assert.equal(run('classic').attributes.size, 0);
+  assert.equal(run('junk').attributes.size, 0);
+  const retro = run('retro');
+  assert.equal(retro.attributes.get('data-pending-view'), 'retro');
+  retro.expire();
+  assert.equal(retro.attributes.size, 0);
+});

@@ -150,6 +150,28 @@ body {
   }
 }
 
+/* A saved terminal/retro view is on its way (see PENDING_VIEW_SCRIPT): hold the
+   server-rendered classic view back rather than flash the wrong site. */
+html[data-pending-view] .view-fade {
+  visibility: hidden;
+}
+html[data-pending-view] .studio-app::before {
+  content: '$ loading';
+  position: fixed;
+  top: 2rem;
+  left: 1.75rem;
+  color: var(--muted);
+  font: 0.95rem var(--font-mono);
+}
+html[data-pending-view='retro'] body {
+  background: #000022;
+}
+html[data-pending-view='retro'] .studio-app::before {
+  content: 'Loading...';
+  color: #ffff66;
+  font: bold 16px 'Comic Sans MS', 'Comic Neue', cursive;
+}
+
 /* Each command's output fades + lifts in as it prints. */
 .term-entry {
   animation: entry-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;

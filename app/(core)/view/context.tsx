@@ -34,6 +34,12 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
     setMounted(true);
   }, []);
 
+  // `mounted` lands in the same commit as the stored mode, so the right view is
+  // already in the DOM when this uncovers it. Set by PENDING_VIEW_SCRIPT.
+  useEffect(() => {
+    if (mounted) document.documentElement.removeAttribute('data-pending-view');
+  }, [mounted]);
+
   const setMode = (next: ViewMode) => {
     setModeState(next);
     setChosen(true);
