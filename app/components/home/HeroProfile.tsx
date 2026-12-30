@@ -1,9 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiDownload, FiTerminal } from 'react-icons/fi';
 import { useLanguage } from '../../(core)/i18n/context';
 import { useViewMode } from '../../(core)/view/context';
+import { getProjectById } from '../../(features)/projects/projectData';
+import GestureStudy from './GestureStudy';
 import { getExperienceData } from './experience/experienceData';
 import { cvFileName, cvPath } from '../../(core)/cv';
 
@@ -12,6 +15,7 @@ export default function HeroSection() {
   const { t, language } = useLanguage();
   const { setMode } = useViewMode();
   const current = getExperienceData()[0];
+  const project = getProjectById('computer-vision-project');
 
   return (
     <section className="studio-container" aria-labelledby="hero-title">
@@ -28,38 +32,47 @@ export default function HeroSection() {
           <p className="studio-role">{t('studio.role')}</p>
           <p className="studio-intro">{t('studio.intro')}</p>
           <div className="studio-actions">
-            <a className="studio-button" href="#work">
+            <Link className="studio-button" href="/projects">
               {t('studio.work')} <FiArrowUpRight aria-hidden />
-            </a>
+            </Link>
             <button className="studio-text-link" onClick={() => setMode('terminal')}>
               {t('studio.terminal')} <FiTerminal aria-hidden />
             </button>
           </div>
         </div>
-        <aside className="studio-hero-aside">
+        {project && (
+          <Link className="studio-gesture" href={`/projects/${project.id}`}>
+            <figure>
+              <GestureStudy />
+              <figcaption>
+                <span>01 / {project.title[language] || project.title.en}</span>
+                <FiArrowUpRight aria-hidden />
+              </figcaption>
+            </figure>
+          </Link>
+        )}
+      </div>
+      <aside className="studio-hero-aside">
+        <div className="studio-focus">
           <p className="mono-label">{t('studio.focus')}</p>
-          <p className="text-foreground mt-4">
-            {current.position[language] || current.position.en}
-          </p>
-          <p className="text-muted">Kinebot / {current.location}</p>
-          <div className="studio-degree">
-            <p className="text-foreground">{t('studio.degree')}</p>
-            <p>PUCPR / 2025</p>
+          <div>
+            <p>{current.position[language] || current.position.en}</p>
+            <p className="text-muted">{current.company} / {current.location}</p>
           </div>
-          <a
-            className="studio-text-link"
-            href={cvPath(language)}
-            download={cvFileName(language)}
-          >
-            <FiDownload aria-hidden />
-            {t('hero.cta')}
-          </a>
-        </aside>
-      </div>
-      <div className="studio-hero-rule">
-        <span>{t('studio.systems')}</span>
-        <span>01 / 05</span>
-      </div>
+        </div>
+        <div>
+          <p>{t('studio.degree')}</p>
+          <p className="text-muted">PUCPR / 2025</p>
+        </div>
+        <a
+          className="studio-text-link"
+          href={cvPath(language)}
+          download={cvFileName(language)}
+        >
+          <FiDownload aria-hidden />
+          {t('hero.cta')}
+        </a>
+      </aside>
     </section>
   );
 }
